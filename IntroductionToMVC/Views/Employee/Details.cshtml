@@ -1,0 +1,38 @@
+﻿
+@model WrapperViewModel
+
+
+@foreach(var x in Enumerable.Range(1, 10))
+{
+    <h1>The current index is @AddNumber(x,2)</h1>
+}
+
+
+
+
+
+<h1>Employee Details Method</h1>
+
+@functions
+{
+    int AddNumber(int a, int b){
+
+        return a + b;
+
+    }
+}
+
+
+
+<hr />
+
+@* @Html.PartialAsync("_ProductPartial",Model.PartialCustomer) *@
+
+
+@await Component.InvokeAsync("CustomerDetails")
+
+
+<hr />
+
+
+@await Component.InvokeAsync("RecentComments", new { totalComment  = 1});

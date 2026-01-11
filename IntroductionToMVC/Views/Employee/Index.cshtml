@@ -1,0 +1,25 @@
+﻿
+@model WrapperViewModel
+
+@{
+    Layout = "_NewLayout";
+}
+
+
+
+@foreach(var data in Model.Employees)
+{
+    <h1>Employee Name = @string.Concat(data.FirstName, ' ' , data.LastName)</h1>
+}
+
+<h1>First Name = @Model.Employees.FirstOrDefault().FirstName</h1>
+
+<h1>Employee Index Method</h1>
+
+
+<hr />
+
+@* <partial name="_ProductPartial" /> *@
+
+@await Component.InvokeAsync("CustomerDetails")
+
